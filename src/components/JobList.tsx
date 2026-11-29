@@ -1,26 +1,16 @@
-
 import { Alert, Loader, Pagination, Text } from "@mantine/core";
-import { useEffect } from "react";
 import { setPage } from "../store/filtersSlice";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { fetchJobs } from "../store/jobsSlice";
+import { useGetJobsQuery } from "../store/jobsApi";
 import { JobCard } from "./JobCard";
 
 export function JobList() {
   const dispatch = useAppDispatch();
   const filters = useAppSelector(state => state.filters);
 
-  const { items, totalPages, loading, error } = useAppSelector(
-    state => state.jobs
-  );
+  const { data, isFetching, isError } = useGetJobsQuery(filters);
 
-  useEffect(() => {
-    const request = dispatch(fetchJobs(filters));
-
-    return () => request.abort();
-  }, [dispatch, filters]);
-
-  if (loading) {
+  if (isFetching) {
     return (
       <div className="job-status">
         <Loader size="xl" color="blue" />
@@ -28,20 +18,19 @@ export function JobList() {
     );
   }
 
-  if (error) {
+  if (isError) {
     return (
       <Alert color="red" title="Ошибка">
-        {error}
+        Не удалось загрузить вакансии
       </Alert>
     );
   }
 
+  const items = data?.jobs ?? [];
+  const totalPages = data?.pagination.totalPages ?? 0;
+
   if (items.length === 0) {
-    return (
-      <Text className="job-empty">
-        Ничего не найдено
-      </Text>
-    );
+    return <Text className="job-empty">Ничего не найдено</Text>;
   }
 
   return (

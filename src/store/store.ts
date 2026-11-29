@@ -1,12 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
 import filtersReducer from "./filtersSlice";
-import jobsReducer from "./jobsSlice";
+import { jobsApi } from "./jobsApi";
 
 export const store = configureStore({
   reducer: {
     filters: filtersReducer,
-    jobs: jobsReducer,
+    [jobsApi.reducerPath]: jobsApi.reducer,
   },
+  middleware: getDefaultMiddleware =>
+    getDefaultMiddleware().concat(jobsApi.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;
