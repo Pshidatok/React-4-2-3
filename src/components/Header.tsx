@@ -1,4 +1,3 @@
-
 import { Anchor, Button, Text } from "@mantine/core";
 import { IconUser } from "@tabler/icons-react";
 
@@ -7,13 +6,9 @@ export function Header() {
     <header className="header">
       <div className="header-container">
         <div className="header-logo">
-          <div className="logo-circle">
-  hh
-</div>
+          <div className="logo-circle">hh</div>
 
-          <Text className="logo-text">
-            FrontEnd
-          </Text>
+          <Text className="logo-text">FrontEnd</Text>
         </div>
 
         <nav className="header-menu">

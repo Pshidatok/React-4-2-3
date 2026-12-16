@@ -1,10 +1,9 @@
-
 import "./App.css";
 
-import { Filters } from "./components/Filters";
+import { Navigate, Route, Routes } from "react-router";
 import { Header } from "./components/Header";
-import { JobList } from "./components/JobList";
-import { SearchBar } from "./components/SearchBar";
+import { VacanciesPage } from "./pages/VacanciesPage";
+import { VacancyPage } from "./pages/VacancyPage";
 
 export default function App() {
   return (
@@ -12,29 +11,11 @@ export default function App() {
       <Header />
 
       <main className="page-container">
-        <section className="top-row">
-          <div className="title-wrapper">
-            <h1 className="title-main">
-              Список вакансий
-            </h1>
-
-            <p className="title-sub">
-              по профессии Frontend-разработчик
-            </p>
-          </div>
-
-          <SearchBar />
-        </section>
-
-        <section className="main-row">
-          <aside className="left-column">
-            <Filters />
-          </aside>
-
-          <div className="right-column">
-            <JobList />
-          </div>
-        </section>
+        <Routes>
+          <Route path="/vacancies" element={<VacanciesPage />} />
+          <Route path="/vacancies/:id" element={<VacancyPage />} />
+          <Route path="*" element={<Navigate to="/vacancies" replace />} />
+        </Routes>
       </main>
     </>
   );

@@ -1,12 +1,10 @@
 import { Alert, Loader, Pagination, Text } from "@mantine/core";
-import { setPage } from "../store/filtersSlice";
-import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { useFilters } from "../hooks/useFilters";
 import { useGetJobsQuery } from "../store/jobsApi";
 import { JobCard } from "./JobCard";
 
 export function JobList() {
-  const dispatch = useAppDispatch();
-  const filters = useAppSelector(state => state.filters);
+  const { filters, setFilters } = useFilters();
 
   const { data, isFetching, isError } = useGetJobsQuery(filters);
 
@@ -46,7 +44,7 @@ export function JobList() {
           <Pagination
             total={totalPages}
             value={filters.page}
-            onChange={page => dispatch(setPage(page))}
+            onChange={page => setFilters({ page })}
             color="blue"
           />
         </div>
