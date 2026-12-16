@@ -503,3 +503,83 @@ input {
     align-self: flex-start;
   }
 }
+
+/* Общая шапка */
+.header {
+  width: 100%;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.header-content {
+  max-width: 1200px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: #111;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  color: #777;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: #111;
+}
+
+.nav-link.active {
+  color: #111;
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin: 4px auto 0;
+  border-radius: 50%;
+  background: #276ef1;
+}
+
+/* Страница обо мне */
+.about-page {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.about-card {
+  width: 100%;
+  max-width: 545px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .header-content {
+    padding: 0 16px;
+  }
+
+  .header-nav {
+    gap: 14px;
+  }
+}

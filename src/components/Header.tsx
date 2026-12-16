@@ -1,29 +1,33 @@
-import { Anchor, Button, Text } from "@mantine/core";
-import { IconUser } from "@tabler/icons-react";
+
+import { Link, useMatch } from "react-router";
 
 export function Header() {
+  const vacanciesMatch =
+    useMatch("/vacancies") || useMatch("/vacancies/*");
+
+  const aboutMatch = useMatch("/about");
+
   return (
     <header className="header">
-      <div className="header-container">
-        <div className="header-logo">
-          <div className="logo-circle">hh</div>
+      <div className="header-content">
+        <Link to="/vacancies" className="logo">
+          .FrontEnd
+        </Link>
 
-          <Text className="logo-text">FrontEnd</Text>
-        </div>
-
-        <nav className="header-menu">
-          <Anchor href="#" className="menu-link">
+        <nav className="header-nav">
+          <Link
+            to="/vacancies"
+            className={`nav-link ${vacanciesMatch ? "active" : ""}`}
+          >
             Вакансии FE
-          </Anchor>
+          </Link>
 
-          <Button
-            className="menu-button"
-            variant="subtle"
-            color="dark"
-            leftSection={<IconUser size={16} />}
+          <Link
+            to="/about"
+            className={`nav-link ${aboutMatch ? "active" : ""}`}
           >
             Обо мне
-          </Button>
+          </Link>
         </nav>
       </div>
     </header>
