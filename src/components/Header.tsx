@@ -11,7 +11,8 @@ export function Header() {
     <header className="header">
       <div className="header-content">
         <Link to="/vacancies" className="logo">
-          .FrontEnd
+          <span className="logo-icon">hh</span>
+          <span>.FrontEnd</span>
         </Link>
 
         <nav className="header-nav">
