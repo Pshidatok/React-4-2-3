@@ -19,3 +19,8 @@ export type Filters = {
   skills: string[];
   page: number;
 };
+
+export type JobDetails = Job & {
+  description: string;
+  about_company: string;
+};

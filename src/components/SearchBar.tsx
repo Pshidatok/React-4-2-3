@@ -1,17 +1,16 @@
-
 import { Button, TextInput } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
-import { useState, type FormEvent } from "react";
-import { useAppDispatch } from "../store/hooks";
-import { setSearch } from "../store/filtersSlice";
+import { useState, type SubmitEvent } from "react";
+import { useFilters } from "../hooks/useFilters";
 
 export function SearchBar() {
-  const dispatch = useAppDispatch();
-  const [value, setValue] = useState("");
+  const { filters, setFilters } = useFilters();
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [value, setValue] = useState(filters.search);
+
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    dispatch(setSearch(value.trim()));
+    setFilters({ search: value.trim() });
   };
 
   return (

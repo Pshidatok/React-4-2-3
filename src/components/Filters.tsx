@@ -1,13 +1,10 @@
-
 import { Select } from "@mantine/core";
 import { CITIES } from "../constants";
-import { setCity } from "../store/filtersSlice";
-import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { SkillsFilter } from "./SkillsFilter";
+import { useFilters } from "../hooks/useFilters";
 
 export function Filters() {
-  const dispatch = useAppDispatch();
-  const city = useAppSelector(state => state.filters.city);
+  const { filters, setFilters } = useFilters();
 
   return (
     <div className="filters">
@@ -19,10 +16,10 @@ export function Filters() {
         <Select
           label="Город"
           data={CITIES}
-          value={city}
+          value={filters.city}
           allowDeselect={false}
           onChange={value => {
-            if (value) dispatch(setCity(value));
+            if (value) setFilters({ city: value });
           }}
         />
       </div>

@@ -1,6 +1,6 @@
 import { createApi, fakeBaseQuery } from "@reduxjs/toolkit/query/react";
-import { getJobs } from "../api/jobs";
-import type { Filters, JobsResponse } from "../types";
+import { getJob, getJobs } from "../api/jobs";
+import type { Filters, JobDetails, JobsResponse } from "../types";
 
 export const jobsApi = createApi({
   reducerPath: "jobsApi",
@@ -24,7 +24,22 @@ export const jobsApi = createApi({
         }
       },
     }),
+    getJob: builder.query<JobDetails, string>({
+      queryFn: async (id, { signal }) => {
+        try {
+          const data = await getJob(id, signal);
+          return { data };
+        } catch {
+          return {
+            error: {
+              status: "CUSTOM_ERROR",
+              error: "Не удалось загрузить вакансию",
+            },
+          };
+        }
+      },
+    }),
   }),
 });
 
-export const { useGetJobsQuery } = jobsApi;
+export const { useGetJobsQuery, useGetJobQuery } = jobsApi;

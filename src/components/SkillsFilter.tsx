@@ -1,25 +1,24 @@
-
 import { Button, Pill, Text, TextInput } from "@mantine/core";
-import { useState, type FormEvent } from "react";
-import { addSkill, removeSkill } from "../store/filtersSlice";
-import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { useState, type SubmitEvent } from "react";
+import { useFilters } from "../hooks/useFilters";
 
 export function SkillsFilter() {
-  const dispatch = useAppDispatch();
-  const skills = useAppSelector(state => state.filters.skills);
+  const { filters, setFilters } = useFilters();
+  const { skills } = filters;
   const [value, setValue] = useState("");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    dispatch(addSkill(value));
+    const skill = value.trim();
+    if (skill && !skills.includes(skill)) {
+      setFilters({ skills: [...skills, skill] });
+    }
     setValue("");
   };
 
   return (
     <div>
-      <Text className="skills-label">
-        Ключевые навыки
-      </Text>
+      <Text className="skills-label">Ключевые навыки</Text>
 
       <form className="skill-form" onSubmit={handleSubmit}>
         <TextInput
@@ -45,7 +44,9 @@ export function SkillsFilter() {
             className="skill-pill"
             maw="100%"
             withRemoveButton
-            onRemove={() => dispatch(removeSkill(skill))}
+            onRemove={() =>
+              setFilters({ skills: skills.filter(item => item !== skill) })
+            }
           >
             {skill}
           </Pill>

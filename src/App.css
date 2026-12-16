@@ -62,7 +62,7 @@ input {
   gap: 10px;
 }
 
- .logo-circle {
+.logo-circle {
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -71,7 +71,7 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-} 
+}
 
 .logo-text {
   font-size: 20px;
@@ -426,4 +426,19 @@ input {
   .job-card {
     padding: 16px;
   }
+}
+.vacancy {
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vacancy-section {
+  border: 1px solid var(--ultra-light);
+}
+
+.vacancy-text {
+  margin-top: 12px;
+  white-space: pre-line;
 }
