@@ -442,3 +442,64 @@ input {
   margin-top: 12px;
   white-space: pre-line;
 }
+
+/* Табы городов */
+
+.city-tabs {
+  margin-bottom: 20px;
+}
+
+.city-tabs .mantine-Tabs-tab {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* Страница 404 */
+
+.not-found-wrapper {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 28px;
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 560px;
+  background-color: var(--white);
+}
+
+.not-found-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.not-found-text {
+  margin-top: 8px;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.not-found-gif {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .not-found-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .not-found-header button {
+    align-self: flex-start;
+  }
+}

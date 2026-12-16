@@ -1,4 +1,4 @@
-import { Link, useMatch } from "react-router";
+import { Link, useLocation } from "react-router";
 import { Badge, Button, Card, Text } from "@mantine/core";
 import type { Job } from "../types";
 
@@ -13,7 +13,10 @@ type JobCardProps = {
 };
 
 export function JobCard({ job }: JobCardProps) {
-  const isVacancyPage = useMatch("/vacancies/:id"); 
+  const { pathname } = useLocation();
+  const isVacancyPage =
+  pathname !== "/vacancies/moscow" &&
+  pathname !== "/vacancies/petersburg"; 
   const format = job.format && FORMATS[job.format];
 
   return (
