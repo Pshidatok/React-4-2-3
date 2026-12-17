@@ -583,3 +583,27 @@ input {
     gap: 14px;
   }
 }
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #111;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #e60023;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}

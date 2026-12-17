@@ -1,9 +1,7 @@
-
 import { Link, useMatch } from "react-router";
 
 export function Header() {
-  const vacanciesMatch =
-    useMatch("/vacancies") || useMatch("/vacancies/*");
+  const vacanciesMatch = useMatch("/vacancies") || useMatch("/vacancies/*");
 
   const aboutMatch = useMatch("/about");
 
@@ -11,7 +9,8 @@ export function Header() {
     <header className="header">
       <div className="header-content">
         <Link to="/vacancies" className="logo">
-          .FrontEnd
+          <span className="logo-icon">hh</span>
+          <span>.FrontEnd</span>
         </Link>
 
         <nav className="header-nav">

@@ -1,4 +1,3 @@
-
 import "./App.css";
 import { Navigate, Route, Routes } from "react-router";
 
@@ -12,10 +11,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route
-          path="/"
-          element={<Navigate to="/vacancies" replace />}
-        />
+        <Route path="/" element={<Navigate to="/vacancies" replace />} />
 
         <Route path="/vacancies" element={<VacanciesPage />} />
         <Route path="/vacancies/moscow" element={<VacanciesPage />} />

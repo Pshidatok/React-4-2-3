@@ -1,4 +1,3 @@
-
 import { SkillsFilter } from "./SkillsFilter";
 
 export function Filters() {
