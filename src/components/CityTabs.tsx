@@ -1,4 +1,3 @@
-
 import { Tabs } from "@mantine/core";
 import { useLocation, useNavigate } from "react-router";
 
@@ -28,13 +27,9 @@ export function CityTabs() {
       className="city-tabs"
     >
       <Tabs.List>
-        <Tabs.Tab value="moscow">
-          Москва
-        </Tabs.Tab>
+        <Tabs.Tab value="moscow">Москва</Tabs.Tab>
 
-        <Tabs.Tab value="petersburg">
-          Санкт-Петербург
-        </Tabs.Tab>
+        <Tabs.Tab value="petersburg">Санкт-Петербург</Tabs.Tab>
       </Tabs.List>
     </Tabs>
   );

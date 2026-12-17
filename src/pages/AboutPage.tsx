@@ -1,4 +1,3 @@
-
 import { Card, Text, Title } from "@mantine/core";
 
 export function AboutPage() {
@@ -8,9 +7,8 @@ export function AboutPage() {
         <Title order={1}>R.</Title>
 
         <Text>
-          Привет! Я Frontend-разработчик. Изучаю JavaScript,
-          React и TypeScript. Разрабатываю пользовательские
-          интерфейсы и работаю с Redux Toolkit.
+          Привет! Я Frontend-разработчик. Изучаю JavaScript, React и TypeScript.
+          Разрабатываю пользовательские интерфейсы и работаю с Redux Toolkit.
         </Text>
       </Card>
     </div>

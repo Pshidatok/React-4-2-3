@@ -15,8 +15,7 @@ type JobCardProps = {
 export function JobCard({ job }: JobCardProps) {
   const { pathname } = useLocation();
   const isVacancyPage =
-  pathname !== "/vacancies/moscow" &&
-  pathname !== "/vacancies/petersburg"; 
+    pathname !== "/vacancies/moscow" && pathname !== "/vacancies/petersburg";
   const format = job.format && FORMATS[job.format];
 
   return (

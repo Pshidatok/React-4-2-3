@@ -31,5 +31,5 @@ export async function getJob(
   if (!response.ok) throw new Error(response.statusText);
 
   const data = await response.json();
-  return data.job; 
+  return data.job;
 }

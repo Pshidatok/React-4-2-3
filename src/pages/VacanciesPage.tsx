@@ -1,4 +1,3 @@
-
 import { useEffect } from "react";
 import { useSearchParams } from "react-router";
 import { CityTabs } from "../components/CityTabs";
@@ -15,10 +14,7 @@ export function VacanciesPage() {
 
   useEffect(() => {
     if (!hasSkills) {
-      setFilters(
-        { page: filters.page },
-        { replace: true }
-      );
+      setFilters({ page: filters.page }, { replace: true });
     }
   }, [hasSkills]);
 
@@ -26,13 +22,9 @@ export function VacanciesPage() {
     <>
       <section className="top-row">
         <div className="title-wrapper">
-          <h1 className="title-main">
-            Список вакансий
-          </h1>
+          <h1 className="title-main">Список вакансий</h1>
 
-          <p className="title-sub">
-            по профессии Frontend-разработчик
-          </p>
+          <p className="title-sub">по профессии Frontend-разработчик</p>
         </div>
 
         <SearchBar key={filters.search} />

@@ -1,5 +1,8 @@
-
-import { useSearchParams, useLocation, type NavigateOptions } from "react-router";
+import {
+  useSearchParams,
+  useLocation,
+  type NavigateOptions,
+} from "react-router";
 import { DEFAULT_SKILLS } from "../constants";
 import type { Filters } from "../types";
 
@@ -7,9 +10,7 @@ export function useFilters() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { pathname } = useLocation();
 
-  const city = pathname.endsWith("/petersburg")
-    ? "Санкт-Петербург"
-    : "Москва";
+  const city = pathname.endsWith("/petersburg") ? "Санкт-Петербург" : "Москва";
 
   const filters: Filters = {
     search: searchParams.get("search") ?? "",
