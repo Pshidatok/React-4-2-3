@@ -1,4 +1,3 @@
-import { ALL_CITIES } from "../constants";
 import type { Filters, JobDetails, JobsResponse } from "../types";
 
 const JOBS_URL = "https://kata-jobs.onrender.com/api/jobs";
@@ -11,10 +10,10 @@ export async function getJobs(
   const params = new URLSearchParams({
     page: String(page),
     limit: String(PAGE_SIZE),
+    city,
   });
 
   if (search) params.set("search", search);
-  if (city !== ALL_CITIES) params.set("city", city);
   if (skills.length > 0) params.set("skills", skills.join(","));
 
   const response = await fetch(`${JOBS_URL}?${params}`, { signal });

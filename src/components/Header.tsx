@@ -1,7 +1,7 @@
 import { Link, useMatch } from "react-router";
 
 export function Header() {
-  const vacanciesMatch = useMatch("/vacancies") || useMatch("/vacancies/*");
+  const vacanciesMatch = useMatch("/vacancies/*");
 
   const aboutMatch = useMatch("/about");
 
