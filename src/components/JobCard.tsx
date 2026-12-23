@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 import { Badge, Button, Card, Text } from "@mantine/core";
 import type { Job } from "../types";
 
@@ -10,13 +10,11 @@ const FORMATS = {
 
 type JobCardProps = {
   job: Job;
+  withButton?: boolean;
 };
 
-export function JobCard({ job }: JobCardProps) {
-  const { pathname } = useLocation();
-  const isVacancyPage =
-    pathname !== "/vacancies/moscow" && pathname !== "/vacancies/petersburg";
-  const format = job.format && FORMATS[job.format];
+export function JobCard({ job, withButton = true }: JobCardProps) {
+  const format = job.space && FORMATS[job.space];
 
   return (
     <Card className="job-card" padding="lg" radius="md">
@@ -43,7 +41,7 @@ export function JobCard({ job }: JobCardProps) {
           <Text className="job-muted">{job.city || "город не указан"}</Text>
         </div>
 
-        {!isVacancyPage && (
+        {withButton && (
           <Button
             className="job-button"
             variant="outline"

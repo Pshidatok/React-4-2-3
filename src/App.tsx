@@ -11,9 +11,12 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<Navigate to="/vacancies" replace />} />
+        <Route path="/" element={<Navigate to="/vacancies/moscow" replace />} />
+        <Route
+          path="/vacancies"
+          element={<Navigate to="/vacancies/moscow" replace />}
+        />
 
-        <Route path="/vacancies" element={<VacanciesPage />} />
         <Route path="/vacancies/moscow" element={<VacanciesPage />} />
         <Route path="/vacancies/petersburg" element={<VacanciesPage />} />
         <Route path="/vacancies/:id" element={<VacancyPage />} />

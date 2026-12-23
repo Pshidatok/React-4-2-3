@@ -5,7 +5,7 @@ export type Job = {
   salary?: string;
   experience?: string;
   city?: string;
-  format?: "remote" | "office" | "hybrid";
+  space?: "remote" | "office" | "hybrid";
 };
 
 export type JobsResponse = {

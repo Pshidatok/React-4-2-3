@@ -25,7 +25,7 @@ export function VacancyPage() {
 
   return (
     <div className="vacancy">
-      <JobCard job={job} />
+      <JobCard job={job} withButton={false} />
 
       <Card className="vacancy-section" padding="lg" radius="md">
         <Title order={2} size="h3">
